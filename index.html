@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grupo GSM | Telefonía y Electrónica en Garupá</title>
+    
+    <!-- SEO & Metadata -->
+    <meta name="description" content="Venta de celulares, accesorios, repuestos y servicio técnico especializado en Garupá, Misiones. Excelencia y garantía certificada en Grupo GSM.">
+    <meta name="keywords" content="Grupo GSM, telefonia Garupa, servicio tecnico celular Misiones, reparar celular, cargadores, fundas, accesorios iphone samsung xiaomi">
+    <meta name="author" content="Grupo GSM">
+    <link rel="canonical" href="https://grupogsm.com.ar">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://grupogsm.com.ar">
+    <meta property="og:title" content="Grupo GSM | Telefonía y Electrónica en Garupá">
+    <meta property="og:description" content="Venta de celulares, accesorios, repuestos y servicio técnico especializado en Garupá, Misiones.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&h=630&q=80">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Grupo GSM | Telefonía y Electrónica en Garupá">
+    <meta property="twitter:description" content="Venta de celulares, accesorios, repuestos y servicio técnico especializado en Garupá, Misiones.">
+    
+    <!-- Preload & Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            DEFAULT: '#3DDC84',
+                            dark: '#2cb869',
+                            glow: 'rgba(61, 220, 132, 0.15)',
+                        },
+                        dark: {
+                            950: '#000000',
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#262626',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom Style Sheet Link -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Lucide Icons Library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- JSON-LD Structured Data Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Grupo GSM",
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80",
+      "@id": "https://grupogsm.com.ar",
+      "url": "https://grupogsm.com.ar",
+      "telephone": "+5493764151214",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Las Américas y Calle Rolón",
+        "addressLocality": "Garupá",
+        "addressRegion": "Misiones",
+        "postalCode": "3308",
+        "addressCountry": "AR"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "08:00",
+          "closes": "12:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "16:30",
+          "closes": "20:30"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/gsmgarupa/"
+      ]
+    }
+    </script>
+</head>
+<body class="bg-dark-950 text-white font-sans overflow-x-hidden relative selection:bg-brand selection:text-black">
+
+    <!-- Custom Premium Cursor Dots -->
+    <div id="custom-cursor-dot" class="fixed top-0 left-0 w-2 h-2 bg-brand rounded-full pointer-events-none z-50 transform -translate-x-1/2 -translate-y-1/2 transition-transform duration-75 ease-out hidden md:block"></div>
+    <div id="custom-cursor-ring" class="fixed top-0 left-0 w-8 h-8 border border-brand/50 rounded-full pointer-events-none z-50 transform -translate-x-1/2 -translate-y-1/2 transition-transform duration-300 ease-out hidden md:block"></div>
+
+    <!-- Interactive Node Particles Canvas -->
+    <canvas id="particles-canvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 opacity-40"></canvas>
+
+    <!-- Cinematic Preloader -->
+    <div id="preloader" class="fixed inset-0 bg-black z-50 flex flex-col items-center justify-center overflow-hidden transition-all duration-1000 ease-in-out">
+        <div class="relative flex flex-col items-center">
+            <!-- Android Inspired Custom Tech SVG Logo -->
+            <div id="preloader-logo-wrapper" class="w-24 h-24 mb-6 relative">
+                <svg viewBox="0 0 100 100" class="w-full h-full text-brand filter drop-shadow-[0_0_20px_rgba(61,220,132,0.6)]" fill="currentColor">
+                    <!-- Head Antennae -->
+                    <rect x="28" y="10" width="4" height="15" rx="2" transform="rotate(-30 30 25)"></rect>
+                    <rect x="68" y="10" width="4" height="15" rx="2" transform="rotate(30 70 25)"></rect>
+                    <!-- Head -->
+                    <path d="M 30,35 A 20,20 0 0,1 70,35 Z"></path>
+                    <!-- Eyes -->
+                    <circle cx="43" cy="27" r="2.5" fill="black"></circle>
+                    <circle cx="57" cy="27" r="2.5" fill="black"></circle>
+                    <!-- Body Shield -->
+                    <path d="M 30,40 h 40 v 25 a 10,10 0 0,1 -10,10 H 40 a 10,10 0 0,1 -10,-10 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
+                    <path d="M 40,48 h 20 M 45,56 h 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+                    <!-- Left and Right Arms -->
+                    <rect x="21" y="42" width="5" height="20" rx="2.5"></rect>
+                    <rect x="74" y="42" width="5" height="20" rx="2.5"></rect>
+                </svg>
+            </div>
+            
+            <!-- Typewriter Branding text -->
+            <h1 id="preloader-title" class="font-poppins text-4xl font-bold tracking-widest text-white mb-2 min-h-[44px]"></h1>
+            <p id="preloader-subtitle" class="text-xs tracking-[0.3em] uppercase text-gray-500 opacity-0 transition-opacity duration-700">Telefonía & Electrónica</p>
+            
+            <!-- Sleek Glow Progress Bar -->
+            <div class="w-48 h-1 bg-dark-800 rounded-full overflow-hidden mt-8 relative">
+                <div id="preloader-progress-bar" class="h-full bg-brand w-0 transition-all duration-300 ease-out shadow-[0_0_8px_#3DDC84]"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Web Layout Wrapper (Faded in on load finish) -->
+    <div id="app-content" class="opacity-0 scale-[0.98] transition-all duration-1000 ease-out relative z-10">
+        
+        <!-- Header / Glassmorphic Navigation -->
+        <header id="main-nav" class="fixed top-0 left-0 w-full z-40 transition-all duration-300 border-b border-transparent">
+            <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+                <!-- Premium Hover Logo -->
+                <a href="#inicio" class="flex items-center gap-3 group hover-target">
+                    <div class="relative w-10 h-10 overflow-hidden rounded-lg bg-dark-900 border border-brand/30 flex items-center justify-center transition-all duration-300 group-hover:border-brand shadow-[0_0_10px_rgba(61,220,132,0)] group-hover:shadow-[0_0_15px_rgba(61,220,132,0.3)]">
+                        <svg viewBox="0 0 100 100" class="w-6 h-6 text-brand transition-transform duration-500 group-hover:rotate-12" fill="currentColor">
+                            <path d="M 30,35 A 20,20 0 0,1 70,35 Z"></path>
+                            <circle cx="43" cy="27" r="2.5" fill="black"></circle>
+                            <circle cx="57" cy="27" r="2.5" fill="black"></circle>
+                            <path d="M 30,42 h 40 v 22 a 8,8 0 0,1 -8,8 H 38 a 8,8 0 0,1 -8,-8 Z" fill="none" stroke="currentColor" stroke-width="5"></path>
+                        </svg>
+                    </div>
+                    <span class="font-poppins font-bold text-xl tracking-tight bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent group-hover:to-brand transition-colors duration-300">Grupo GSM</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#inicio" class="text-sm font-medium text-gray-300 hover:text-brand hover-target transition-colors">Inicio</a>
+                    <a href="#servicios" class="text-sm font-medium text-gray-300 hover:text-brand hover-target transition-colors">Servicios</a>
+                    <a href="#productos" class="text-sm font-medium text-gray-300 hover:text-brand hover-target transition-colors">Productos</a>
+                    <a href="#nosotros" class="text-sm font-medium text-gray-300 hover:text-brand hover-target transition-colors">Nosotros</a>
+                    <a href="#ubicacion" class="text-sm font-medium text-gray-300 hover:text-brand hover-target transition-colors">Ubicación</a>
+                    <a href="#contacto" class="text-sm font-medium text-gray-300 hover:text-brand hover-target transition-colors">Contacto</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="https://wa.me/5493764151214?text=Hola%20Grupo%20GSM,%20quisiera%20realizar%20una%20consulta%20sobre%20sus%20productos%20o%20servicios." target="_blank" rel="noopener noreferrer" class="hover-target inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand/10 border border-brand/40 text-brand font-medium text-sm hover:bg-brand hover:text-black transition-all duration-300 shadow-[0_0_15px_rgba(61,220,132,0.1)] hover:shadow-[0_0_25px_rgba(61,220,132,0.3)]">
+                        <i data-lucide="phone-call" class="w-4 h-4"></i>
+                        <span>📱 WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Navigation Toggle -->
+                <button id="mobile-menu-btn" class="md:hidden hover-target p-2 text-gray-300 hover:text-white" aria-label="Menu Toggle">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-black/95 backdrop-blur-xl border-b border-dark-800 py-6 px-6 flex flex-col gap-5">
+                <a href="#inicio" class="mobile-nav-link text-lg text-gray-300 hover:text-brand">Inicio</a>
+                <a href="#servicios" class="mobile-nav-link text-lg text-gray-300 hover:text-brand">Servicios</a>
+                <a href="#productos" class="mobile-nav-link text-lg text-gray-300 hover:text-brand">Productos</a>
+                <a href="#nosotros" class="mobile-nav-link text-lg text-gray-300 hover:text-brand">Nosotros</a>
+                <a href="#ubicacion" class="mobile-nav-link text-lg text-gray-300 hover:text-brand">Ubicación</a>
+                <a href="#contacto" class="mobile-nav-link text-lg text-gray-300 hover:text-brand">Contacto</a>
+                <a href="https://wa.me/5493764151214?text=Hola%20Grupo%20GSM,%20quisiera%20realizar%20una%20consulta%20sobre%20sus%20productos%20o%20servicios." target="_blank" class="w-full text-center py-3 bg-brand text-black rounded-xl font-bold text-base hover-target">
+                    📱 Contactar WhatsApp
+                </a>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="inicio" class="min-h-screen pt-28 pb-16 flex items-center relative overflow-hidden">
+            <!-- Blueprint tech Grid background -->
+            <div class="absolute inset-0 bg-blueprint opacity-[0.03] pointer-events-none"></div>
+            
+            <div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Details -->
+                <div class="lg:col-span-7 flex flex-col items-start text-left z-10 scroll-reveal">
+                    <!-- Subtle badge tag -->
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-dark-900 border border-brand/20 text-brand text-xs font-semibold uppercase tracking-wider mb-6">
+                        <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
+                        Calidad y Garantía Certificada
+                    </div>
+                    
+                    <h1 class="font-poppins text-5xl md:text-7xl font-bold tracking-tight text-white mb-4">
+                        Grupo <span class="text-brand">GSM</span>
+                    </h1>
+                    <h2 class="text-2xl md:text-3xl font-medium text-gray-300 mb-6">
+                        Especialistas en Telefonía y Electrónica
+                    </h2>
+                    <p class="text-gray-400 text-lg max-w-xl mb-10 leading-relaxed">
+                        Ofrecemos la mejor atención integral para tus dispositivos en Garupá, Misiones. Venta de celulares, accesorios, repuestos y servicio técnico de alta complejidad para todas las marcas.
+                    </p>
+
+                    <!-- CTAs Grid -->
+                    <div class="flex flex-wrap gap-4 w-full sm:w-auto">
+                        <a href="https://wa.me/5493764151214?text=Hola%20Grupo%20GSM,%20quisiera%20realizar%20una%20consulta%20sobre%20sus%20productos%20o%20servicios." target="_blank" rel="noopener noreferrer" class="hover-target flex-1 sm:flex-none inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-brand text-black font-bold text-base transition-all duration-300 hover:bg-brand-dark hover:scale-105 shadow-[0_0_30px_rgba(61,220,132,0.3)]">
+                            <i data-lucide="calculator" class="w-5 h-5"></i>
+                            Solicitar Presupuesto
+                        </a>
+                        <a href="https://wa.me/5493764151214?text=Hola%20Grupo%20GSM,%20quisiera%20realizar%20una%20consulta%20sobre%20sus%20productos%20o%20servicios." target="_blank" rel="noopener noreferrer" class="hover-target flex-1 sm:flex-none inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-dark-900 border border-gray-800 text-white font-semibold text-base transition-all duration-300 hover:bg-dark-800 hover:border-brand/40">
+                            <i data-lucide="message-circle" class="w-5 h-5 text-brand"></i>
+                            Hablar por WhatsApp
+                        </a>
+                        <a href="#ubicacion" class="hover-target w-full sm:w-auto inline-flex items-center justify-center gap-2 text-gray-400 hover:text-white transition-colors duration-200 mt-2 sm:mt-0 px-6 py-3">
+                            Ver Ubicación <i data-lucide="arrow-right" class="w-4 h-4 text-brand"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Visual Composition (Floating Tech Artwork) -->
+                <div class="lg:col-span-5 relative flex items-center justify-center h-[400px] lg:h-[550px] z-10 scroll-reveal">
+                    <!-- Tech radial glow behind objects -->
+                    <div class="absolute w-72 h-72 bg-brand/10 rounded-full filter blur-[100px] pointer-events-none"></div>
+                    
+                    <div class="relative w-full h-full flex items-center justify-center">
+                        <!-- Simulated Apple Smartphone glass mockup shadow -->
+                        <div class="absolute w-52 h-96 bg-gradient-to-b from-dark-800 to-dark-950 rounded-[40px] border border-white/10 shadow-2xl p-4 flex flex-col justify-between transform -rotate-12 translate-x-[-40px] translate-y-[-20px] transition-all duration-500 hover:scale-105 hover:-rotate-6">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[10px] text-gray-500">GSM PREMIUM</span>
+                                <i data-lucide="cpu" class="w-4 h-4 text-brand"></i>
+                            </div>
+                            <div class="my-auto flex flex-col items-center">
+                                <i data-lucide="smartphone" class="w-16 h-16 text-brand/80 mb-2"></i>
+                                <span class="text-sm font-semibold tracking-wider text-gray-300">VIP SERVICE</span>
+                            </div>
+                            <div class="h-1 w-20 bg-brand/50 rounded-full mx-auto"></div>
+                        </div>
+
+                        <!-- Secondary Overlapping Device (Samsung style) -->
+                        <div class="absolute w-44 h-80 bg-gradient-to-b from-dark-800/80 to-black rounded-[30px] border border-brand/20 shadow-2xl p-4 flex flex-col justify-between transform rotate-6 translate-x-[80px] translate-y-[30px] transition-all duration-500 hover:scale-105 hover:rotate-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[8px] text-gray-500">ANDROID COMPATIBLE</span>
+                                <div class="w-2 h-2 rounded-full bg-brand"></div>
+                            </div>
+                            <div class="my-auto flex flex-col items-center">
+                                <i data-lucide="wrench" class="w-10 h-10 text-gray-400 mb-2"></i>
+                                <span class="text-[10px] text-gray-500">Repuestos Originales</span>
+                            </div>
+                            <div class="h-1 w-12 bg-gray-800 rounded-full mx-auto"></div>
+                        </div>
+
+                        <!-- Scattered Tech Accessories Floating (Earphones, chargers, chip elements) -->
+                        <div class="absolute top-[20%] right-[10%] bg-dark-900/90 border border-white/10 rounded-2xl p-3 shadow-lg flex items-center gap-3 transform translate-y-[-30px] animate-bounce-slow">
+                            <i data-lucide="headphones" class="w-6 h-6 text-brand"></i>
+                            <div class="text-left">
+                                <p class="text-[10px] text-gray-400">Audio</p>
+                                <p class="text-xs font-bold">Auriculares</p>
+                            </div>
+                        </div>
+
+                        <div class="absolute bottom-[20%] left-[5%] bg-dark-900/90 border border-white/10 rounded-2xl p-3 shadow-lg flex items-center gap-3 transform translate-y-[20px] animate-bounce-slow" style="animation-delay: 1.5s;">
+                            <i data-lucide="zap" class="w-6 h-6 text-brand"></i>
+                            <div class="text-left">
+                                <p class="text-[10px] text-gray-400">Energía</p>
+                                <p class="text-xs font-bold">Cargadores 100W</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="servicios" class="py-24 bg-dark-900/40 relative">
+            <div class="max-w-7xl mx-auto px-6">
+                <!-- Section Header -->
+                <div class="text-center max-w-2xl mx-auto mb-16 scroll-reveal">
+                    <h2 class="font-poppins text-xs uppercase tracking-[0.2em] text-brand mb-3">Qué Hacemos</h2>
+                    <h3 class="font-poppins text-3xl md:text-4xl font-bold text-white mb-4">Nuestros Servicios de Especialista</h3>
+                    <p class="text-gray-400">Soluciones tecnológicas avanzadas con componentes premium y la máxima velocidad de respuesta de la región.</p>
+                </div>
+
+                <!-- Services Dynamic Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    
+                    <!-- Card 1 -->
+                    <div class="shine-card bg-dark-900 border border-white/5 rounded-2xl p-6 hover:border-brand/40 transition-all duration-300 group scroll-reveal">
+                        <div class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center text-brand mb-5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="smartphone" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-poppins font-semibold text-lg text-white mb-2">Reparación de celulares</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Arreglos integrales de todas las marcas y modelos con repuestos de primer nivel.</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="shine-card bg-dark-900 border border-white/5 rounded-2xl p-6 hover:border-brand/40 transition-all duration-300 group scroll-reveal">
+                        <div class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center text-brand mb-5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="maximize" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-poppins font-semibold text-lg text-white mb-2">Cambio de pantalla</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Renovación de módulos dañados. Máxima fidelidad de color y respuesta táctil.</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="shine-card bg-dark-900 border border-white/5 rounded-2xl p-6 hover:border-brand/40 transition-all duration-300 group scroll-reveal">
+                        <div class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center text-brand mb-5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="battery-charging" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-poppins font-semibold text-lg text-white mb-2">Cambio de batería</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Reemplazo de celdas agotadas por repuestos premium con excelente rendimiento.</p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="shine-card bg-dark-900 border border-white/5 rounded-2xl p-6 hover:border-brand/40 transition-all duration-300 group scroll-reveal">
+                        <div class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center text-brand mb-5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="plugin" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-poppins font-semibold text-lg text-white mb-2">Cambio de pin de carga</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Reparación o reemplazo del conector de carga USB-C / Lightning rápido.</p>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="shine-card bg-dark-900 border border-white/5 rounded-2xl p-6 hover:border-brand/40 transition-all duration-300 group scroll-reveal">
+                        <div class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center text-brand mb-5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="camera" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-poppins font-semibold text-lg text-white mb-2">Reparación de cámaras</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Solución a problemas de enfoque, lentes astilladas o sensores dañados.</p>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="shine-card bg-dark-900 border border-white/5 rounded-2xl p-6 hover:border-brand/40 transition-all duration-300 group scroll-reveal">
+                        <div class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center text-brand mb-5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="headphones" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-poppins font-semibold text-lg text-white mb-2">Venta de auriculares</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Amplia variedad de modelos inalámbricos e intraurales de alta definición.</p>
+                    </div>
+
+                    <!-- Card 7 -->
+                    <div class="shine-card bg-dark-900 border border-white/5 rounded-2xl p-6 hover:border-brand/40 transition-all duration-300 group scroll-reveal">
+                        <div class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center text-brand mb-5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-poppins font-semibold text-lg text-white mb-2">Venta de cargadores</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Adaptadores de pared ultra rápidos y cables homologados de alta resistencia.</p>
+                    </div>
+
+                    <!-- Card 8 -->
+                    <div class="shine-card bg-dark-900 border border-white/5 rounded-2xl p-6 hover:border-brand/40 transition-all duration-300 group scroll-reveal">
+                        <div class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center text-brand mb-5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="battery" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-poppins font-semibold text-lg text-white mb-2">Power Banks</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Baterías portátiles de alta capacidad para mantenerte conectado siempre.</p>
+                    </div>
+
+                    <!-- Card 9 -->
+                    <div class="shine-card bg-dark-900 border border-white/5 rounded-2xl p-6 hover:border-brand/40 transition-all duration-300 group scroll-reveal">
+                        <div class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center text-brand mb-5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="hard-drive" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-poppins font-semibold text-lg text-white mb-2">Memorias</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Tarjetas MicroSD y unidades Flash para expandir el almacenamiento con velocidad.</p>
+                    </div>
+
+                    <!-- Card 10 -->
+                    <div class="shine-card bg-dark-900 border border-white/5 rounded-2xl p-6 hover:border-brand/40 transition-all duration-300 group scroll-reveal">
+                        <div class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center text-brand mb-5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="award" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-poppins font-semibold text-lg text-white mb-2">Venta de celulares</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Equipos nuevos y usados seleccionados bajo estricto control de calidad técnico.</p>
+                    </div>
+
+                    <!-- Card 11 -->
+                    <div class="shine-card bg-dark-900 border border-white/5 rounded-2xl p-6 hover:border-brand/40 transition-all duration-300 group scroll-reveal">
+                        <div class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center text-brand mb-5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-poppins font-semibold text-lg text-white mb-2">Colocación de hidrogel</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Láminas de última generación cortadas a medida para proteger pantallas y tapas.</p>
+                    </div>
+
+                    <!-- Card 12 -->
+                    <div class="shine-card bg-dark-900 border border-white/5 rounded-2xl p-6 hover:border-brand/40 transition-all duration-300 group scroll-reveal">
+                        <div class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center text-brand mb-5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-poppins font-semibold text-lg text-white mb-2">Servicio técnico especializado</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Análisis de microelectrónica y placas lógicas con instrumental de precisión.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Showcase Section -->
+        <section id="productos" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-6">
+                <!-- Section Header -->
+                <div class="text-center max-w-2xl mx-auto mb-16 scroll-reveal">
+                    <h2 class="font-poppins text-xs uppercase tracking-[0.2em] text-brand mb-3">Catálogo</h2>
+                    <h3 class="font-poppins text-3xl md:text-4xl font-bold text-white mb-4">Nuestras Categorías de Productos</h3>
+                    <p class="text-gray-400">Encontrá repuestos, hardware de última generación y los accesorios más exclusivos del mercado local.</p>
+                </div>
+
+                <!-- Horizontal / Grid Category Showcase Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    
+                    <!-- Cat 1 -->
+                    <div class="group relative overflow-hidden rounded-2xl bg-dark-900 border border-white/5 aspect-square flex flex-col justify-end p-6 hover-target scroll-reveal">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=500&q=80')] bg-cover bg-center transition-transform duration-700 group-hover:scale-110 opacity-30 group-hover:opacity-40"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                        <div class="relative z-10">
+                            <span class="text-xs text-brand font-semibold tracking-wider mb-1 block">SMARTPHONES</span>
+                            <h4 class="font-poppins font-bold text-xl text-white">Celulares</h4>
+                        </div>
+                    </div>
+
+                    <!-- Cat 2 -->
+                    <div class="group relative overflow-hidden rounded-2xl bg-dark-900 border border-white/5 aspect-square flex flex-col justify-end p-6 hover-target scroll-reveal">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=500&q=80')] bg-cover bg-center transition-transform duration-700 group-hover:scale-110 opacity-30 group-hover:opacity-40"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                        <div class="relative z-10">
+                            <span class="text-xs text-brand font-semibold tracking-wider mb-1 block">PROTECCIÓN</span>
+                            <h4 class="font-poppins font-bold text-xl text-white">Fundas</h4>
+                        </div>
+                    </div>
+
+                    <!-- Cat 3 -->
+                    <div class="group relative overflow-hidden rounded-2xl bg-dark-900 border border-white/5 aspect-square flex flex-col justify-end p-6 hover-target scroll-reveal">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=500&q=80')] bg-cover bg-center transition-transform duration-700 group-hover:scale-110 opacity-30 group-hover:opacity-40"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                        <div class="relative z-10">
+                            <span class="text-xs text-brand font-semibold tracking-wider mb-1 block">SEGURIDAD</span>
+                            <h4 class="font-poppins font-bold text-xl text-white">Vidrios templados</h4>
+                        </div>
+                    </div>
+
+                    <!-- Cat 4 -->
+                    <div class="group relative overflow-hidden rounded-2xl bg-dark-900 border border-white/5 aspect-square flex flex-col justify-end p-6 hover-target scroll-reveal">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80')] bg-cover bg-center transition-transform duration-700 group-hover:scale-110 opacity-30 group-hover:opacity-40"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                        <div class="relative z-10">
+                            <span class="text-xs text-brand font-semibold tracking-wider mb-1 block">SONIDO</span>
+                            <h4 class="font-poppins font-bold text-xl text-white">Auriculares</h4>
+                        </div>
+                    </div>
+
+                    <!-- Cat 5 -->
+                    <div class="group relative overflow-hidden rounded-2xl bg-dark-900 border border-white/5 aspect-square flex flex-col justify-end p-6 hover-target scroll-reveal">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=500&q=80')] bg-cover bg-center transition-transform duration-700 group-hover:scale-110 opacity-30 group-hover:opacity-40"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                        <div class="relative z-10">
+                            <span class="text-xs text-brand font-semibold tracking-wider mb-1 block">WEARABLES</span>
+                            <h4 class="font-poppins font-bold text-xl text-white">Smartwatch</h4>
+                        </div>
+                    </div>
+
+                    <!-- Cat 6 -->
+                    <div class="group relative overflow-hidden rounded-2xl bg-dark-900 border border-white/5 aspect-square flex flex-col justify-end p-6 hover-target scroll-reveal">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=500&q=80')] bg-cover bg-center transition-transform duration-700 group-hover:scale-110 opacity-30 group-hover:opacity-40"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                        <div class="relative z-10">
+                            <span class="text-xs text-brand font-semibold tracking-wider mb-1 block">PORTÁTIL</span>
+                            <h4 class="font-poppins font-bold text-xl text-white">Parlantes Bluetooth</h4>
+                        </div>
+                    </div>
+
+                    <!-- Cat 7 -->
+                    <div class="group relative overflow-hidden rounded-2xl bg-dark-900 border border-white/5 aspect-square flex flex-col justify-end p-6 hover-target scroll-reveal">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1609592424109-dd9892f1b17c?auto=format&fit=crop&w=500&q=80')] bg-cover bg-center transition-transform duration-700 group-hover:scale-110 opacity-30 group-hover:opacity-40"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                        <div class="relative z-10">
+                            <span class="text-xs text-brand font-semibold tracking-wider mb-1 block">ALIMENTACIÓN</span>
+                            <h4 class="font-poppins font-bold text-xl text-white">Power Bank</h4>
+                        </div>
+                    </div>
+
+                    <!-- Cat 8 -->
+                    <div class="group relative overflow-hidden rounded-2xl bg-dark-900 border border-white/5 aspect-square flex flex-col justify-end p-6 hover-target scroll-reveal">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=500&q=80')] bg-cover bg-center transition-transform duration-700 group-hover:scale-110 opacity-30 group-hover:opacity-40"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                        <div class="relative z-10">
+                            <span class="text-xs text-brand font-semibold tracking-wider mb-1 block">ACCESORIOS</span>
+                            <h4 class="font-poppins font-bold text-xl text-white">Cargadores</h4>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section with Stats -->
+        <section id="nosotros" class="py-24 bg-dark-900/40 relative">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                    
+                    <!-- Left Side: Narrative & Grid points -->
+                    <div class="lg:col-span-7 flex flex-col items-start text-left scroll-reveal">
+                        <h2 class="font-poppins text-xs uppercase tracking-[0.2em] text-brand mb-3">Sobre Nosotros</h2>
+                        <h3 class="font-poppins text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">Su confianza, nuestra misión principal</h3>
+                        
+                        <p class="text-gray-300 text-lg mb-6 leading-relaxed">
+                            Grupo GSM es una tienda especializada en telefonía y electrónica ubicada estratégicamente en Garupá, Misiones. Nos dedicamos apasionadamente a la venta de celulares, accesorios premium y repuestos seleccionados.
+                        </p>
+                        <p class="text-gray-400 mb-10 leading-relaxed">
+                            Nuestra meta absoluta es otorgar diagnósticos precisos, reparaciones ágiles y un servicio de post-venta transparente. El compromiso con la comunidad local nos posiciona como referentes de servicio técnico especializado.
+                        </p>
+
+                        <!-- Key Pillars Bullet list -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+                            <div class="flex items-center gap-3">
+                                <div class="w-6 h-6 rounded-full bg-brand/10 text-brand flex items-center justify-center">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                <span class="text-sm font-medium text-gray-300">Atención personalizada</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-6 h-6 rounded-full bg-brand/10 text-brand flex items-center justify-center">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                <span class="text-sm font-medium text-gray-300">Productos de calidad</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-6 h-6 rounded-full bg-brand/10 text-brand flex items-center justify-center">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                <span class="text-sm font-medium text-gray-300">Garantía en reparaciones</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-6 h-6 rounded-full bg-brand/10 text-brand flex items-center justify-center">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                <span class="text-sm font-medium text-gray-300">Diagnóstico profesional</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-6 h-6 rounded-full bg-brand/10 text-brand flex items-center justify-center">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                <span class="text-sm font-medium text-gray-300">Asesoramiento integral</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-6 h-6 rounded-full bg-brand/10 text-brand flex items-center justify-center">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                <span class="text-sm font-medium text-gray-300">Excelente atención</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Stats Panel & Architecture -->
+                    <div class="lg:col-span-5 grid grid-cols-2 gap-6 scroll-reveal">
+                        <!-- Stat card 1 -->
+                        <div class="bg-gradient-to-b from-dark-900 to-black border border-white/5 p-8 rounded-3xl text-center hover:border-brand/30 transition-all duration-300">
+                            <span class="stat-counter font-poppins text-5xl font-bold text-white block mb-2" data-target="560">0</span>
+                            <span class="text-xs uppercase tracking-widest text-gray-500">Seguidores</span>
+                        </div>
+                        
+                        <!-- Stat card 2 -->
+                        <div class="bg-gradient-to-b from-dark-900 to-black border border-white/5 p-8 rounded-3xl text-center hover:border-brand/30 transition-all duration-300">
+                            <span class="stat-counter font-poppins text-5xl font-bold text-white block mb-2" data-target="45">0</span>
+                            <span class="text-xs uppercase tracking-widest text-gray-500">Publicaciones</span>
+                        </div>
+
+                        <!-- Stat card 3 -->
+                        <div class="bg-gradient-to-b from-dark-900 to-black border border-white/5 p-8 rounded-3xl text-center hover:border-brand/30 transition-all duration-300 col-span-2">
+                            <span class="font-poppins text-2xl font-bold text-brand block mb-1">Especialistas</span>
+                            <span class="text-xs uppercase tracking-widest text-gray-400">Servicio Técnico Garantizado</span>
+                        </div>
+
+                        <!-- Stat card 4 -->
+                        <div class="bg-gradient-to-b from-dark-900 to-black border border-white/5 p-8 rounded-3xl text-center hover:border-brand/30 transition-all duration-300 col-span-2">
+                            <span class="font-poppins text-4xl font-bold text-white block mb-1">100%</span>
+                            <span class="text-xs uppercase tracking-widest text-brand">Compromiso Real</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Timing / Opening Hours Card Section -->
+        <section class="py-20 relative bg-black">
+            <div class="max-w-4xl mx-auto px-6 scroll-reveal">
+                <div class="bg-gradient-to-br from-dark-900 via-dark-950 to-black border border-brand/20 rounded-3xl p-8 md:p-12 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand/5 rounded-full filter blur-2xl"></div>
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                        <div class="text-left">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 text-brand text-xs font-semibold mb-4">
+                                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                                Horarios de Atención
+                            </div>
+                            <h3 class="font-poppins text-2xl md:text-3xl font-bold text-white mb-2">¿Cuándo podés visitarnos?</h3>
+                            <p class="text-gray-400 text-sm max-w-sm">Estamos para atenderte de Lunes a Sábado. Acercate y recibí el mejor asesoramiento técnico.</p>
+                        </div>
+
+                        <div class="w-full md:w-auto divide-y divide-white/5">
+                            <div class="py-3 flex justify-between gap-12 text-sm">
+                                <span class="font-semibold text-gray-300">Lunes a Sábado</span>
+                                <div class="text-right">
+                                    <p class="text-white">08:00 - 12:30 hs</p>
+                                    <p class="text-brand">16:30 - 20:30 hs</p>
+                                </div>
+                            </div>
+                            <div class="py-4 flex justify-between gap-12 text-sm">
+                                <span class="font-semibold text-gray-500">Domingo</span>
+                                <span class="text-red-500 font-bold uppercase tracking-wider">Cerrado</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Instagram Feed Block -->
+        <section class="py-16 bg-dark-950">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="bg-gradient-to-r from-dark-900 to-black border border-white/5 rounded-3xl p-8 md:p-12 flex flex-col items-center text-center scroll-reveal">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-yellow-500 via-purple-600 to-pink-500 flex items-center justify-center text-white mb-6">
+                        <i data-lucide="instagram" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-poppins text-3xl font-bold mb-2">@gsmgarupa</h3>
+                    <p class="text-gray-400 max-w-md mb-8">Seguí nuestro feed diario para enterarte de nuevos ingresos, tips de reparación, sorteos y novedades del mundo móvil.</p>
+                    
+                    <!-- Fake Visual Feed Simulation of high-end aesthetics -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full mb-8">
+                        <div class="aspect-square rounded-xl bg-dark-800 overflow-hidden relative group hover-target">
+                            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=300&q=80')] bg-cover bg-center transition-transform duration-500 group-hover:scale-105"></div>
+                            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <i data-lucide="instagram" class="w-6 h-6 text-white"></i>
+                            </div>
+                        </div>
+                        <div class="aspect-square rounded-xl bg-dark-800 overflow-hidden relative group hover-target">
+                            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1546054454-aa26e2b734c7?auto=format&fit=crop&w=300&q=80')] bg-cover bg-center transition-transform duration-500 group-hover:scale-105"></div>
+                            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <i data-lucide="instagram" class="w-6 h-6 text-white"></i>
+                            </div>
+                        </div>
+                        <div class="aspect-square rounded-xl bg-dark-800 overflow-hidden relative group hover-target">
+                            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1562408590-e32931084e23?auto=format&fit=crop&w=300&q=80')] bg-cover bg-center transition-transform duration-500 group-hover:scale-105"></div>
+                            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <i data-lucide="instagram" class="w-6 h-6 text-white"></i>
+                            </div>
+                        </div>
+                        <div class="aspect-square rounded-xl bg-dark-800 overflow-hidden relative group hover-target">
+                            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=300&q=80')] bg-cover bg-center transition-transform duration-500 group-hover:scale-105"></div>
+                            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <i data-lucide="instagram" class="w-6 h-6 text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://www.instagram.com/gsmgarupa/" target="_blank" rel="noopener noreferrer" class="hover-target inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-white text-black font-bold hover:bg-gray-200 transition-colors">
+                        Seguinos en Instagram <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location Section Map integration -->
+        <section id="ubicacion" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Side Details -->
+                    <div class="lg:col-span-5 text-left scroll-reveal">
+                        <span class="font-poppins text-xs uppercase tracking-[0.2em] text-brand mb-3 block">Dónde Estamos</span>
+                        <h3 class="font-poppins text-3xl md:text-4xl font-bold text-white mb-6">Vení a visitarnos</h3>
+                        
+                        <div class="space-y-6 mb-8">
+                            <div class="flex gap-4 items-start">
+                                <div class="w-10 h-10 rounded-lg bg-brand/10 text-brand flex items-center justify-center shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-white text-base">Dirección</h4>
+                                    <p class="text-gray-400 text-sm">Av. Las Américas y Calle Rolón<br>Garupá, Misiones</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <div class="w-10 h-10 rounded-lg bg-brand/10 text-brand flex items-center justify-center shrink-0">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-white text-base">WhatsApp Directo</h4>
+                                    <p class="text-gray-400 text-sm">+54 9 376 415-1214</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="https://maps.google.com/?q=Av.+Las+Américas+y+Calle+Rolón,+Garupá,+Misiones" target="_blank" rel="noopener noreferrer" class="hover-target inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand text-black font-bold transition-all duration-300 hover:scale-105 shadow-[0_0_15px_rgba(61,220,132,0.2)]">
+                            <i data-lucide="navigation" class="w-4 h-4"></i>
+                            Cómo llegar
+                        </a>
+                    </div>
+
+                    <!-- Right Side Interactive Map iframe -->
+                    <div class="lg:col-span-7 h-[350px] md:h-[450px] rounded-3xl overflow-hidden border border-white/10 relative z-10 scroll-reveal">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14154.567087856402!2d-55.83401509999999!3d-27.48043689999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9457be2e6df5abcf%3A0xc316c0df57e62d47!2sAv.%20Las%20Am%C3%A9ricas%20%26%20Calle%20Rol%C3%B3n%2C%20Garup%C3%A1%2C%20Misiones!5e0!3m2!1ses-419!2sar!4v1700000000000!5m2!1ses-419!2sar" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0; filter: invert(90%) hue-rotate(180deg) grayscale(10%);" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQs Accordion Section -->
+        <section class="py-24 bg-dark-900/20">
+            <div class="max-w-4xl mx-auto px-6">
+                <!-- Section Header -->
+                <div class="text-center mb-16 scroll-reveal">
+                    <h2 class="font-poppins text-xs uppercase tracking-[0.2em] text-brand mb-3">Soporte</h2>
+                    <h3 class="font-poppins text-3xl md:text-4xl font-bold text-white mb-4">Preguntas Frecuentes</h3>
+                    <p class="text-gray-400">Despejá tus dudas sobre reparaciones, tiempos de trabajo y métodos de pago.</p>
+                </div>
+
+                <!-- Custom Accordions List -->
+                <div class="space-y-4">
+                    
+                    <!-- Accordion Item 1 -->
+                    <div class="accordion-item bg-dark-900 border border-white/5 rounded-2xl overflow-hidden transition-all duration-300 scroll-reveal">
+                        <button class="accordion-trigger w-full px-6 py-5 flex items-center justify-between text-left hover-target">
+                            <span class="font-poppins font-semibold text-white">¿Realizan cambios de pantalla?</span>
+                            <i data-lucide="plus" class="w-5 h-5 text-brand transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                            <div class="px-6 pb-5 text-gray-400 text-sm leading-relaxed">
+                                Sí, realizamos cambios de pantalla completos de última generación para todas las marcas principales (Apple, Samsung, Xiaomi, Motorola, etc.). Usamos repuestos de máxima calidad para asegurar la respuesta táctil original y fidelidad de los colores.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Item 2 -->
+                    <div class="accordion-item bg-dark-900 border border-white/5 rounded-2xl overflow-hidden transition-all duration-300 scroll-reveal">
+                        <button class="accordion-trigger w-full px-6 py-5 flex items-center justify-between text-left hover-target">
+                            <span class="font-poppins font-semibold text-white">¿Trabajan con todas las marcas?</span>
+                            <i data-lucide="plus" class="w-5 h-5 text-brand transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                            <div class="px-6 pb-5 text-gray-400 text-sm leading-relaxed">
+                                Efectivamente. Contamos con instrumental especializado para realizar reparaciones y microelectrónica en iPhone, Samsung, Motorola, Xiaomi y otras marcas populares en el mercado actual.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Item 3 -->
+                    <div class="accordion-item bg-dark-900 border border-white/5 rounded-2xl overflow-hidden transition-all duration-300 scroll-reveal">
+                        <button class="accordion-trigger w-full px-6 py-5 flex items-center justify-between text-left hover-target">
+                            <span class="font-poppins font-semibold text-white">¿Ofrecen garantía?</span>
+                            <i data-lucide="plus" class="w-5 h-5 text-brand transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                            <div class="px-6 pb-5 text-gray-400 text-sm leading-relaxed">
+                                Sí, todos nuestros trabajos de servicio técnico especializado y la venta de equipos cuentan con garantía certificada por escrito de Grupo GSM para tu completa tranquilidad.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Item 4 -->
+                    <div class="accordion-item bg-dark-900 border border-white/5 rounded-2xl overflow-hidden transition-all duration-300 scroll-reveal">
+                        <button class="accordion-trigger w-full px-6 py-5 flex items-center justify-between text-left hover-target">
+                            <span class="font-poppins font-semibold text-white">¿Venden accesorios?</span>
+                            <i data-lucide="plus" class="w-5 h-5 text-brand transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                            <div class="px-6 pb-5 text-gray-400 text-sm leading-relaxed">
+                                Ofrecemos una amplia selección de fundas premium, vidrios templados de alta resistencia, cargadores de pared ultra rápidos, power banks y auriculares inalámbricos de alta calidad.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Item 5 -->
+                    <div class="accordion-item bg-dark-900 border border-white/5 rounded-2xl overflow-hidden transition-all duration-300 scroll-reveal">
+                        <button class="accordion-trigger w-full px-6 py-5 flex items-center justify-between text-left hover-target">
+                            <span class="font-poppins font-semibold text-white">¿Aceptan consultas por WhatsApp?</span>
+                            <i data-lucide="plus" class="w-5 h-5 text-brand transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                            <div class="px-6 pb-5 text-gray-400 text-sm leading-relaxed">
+                                Sí, podés escribirnos en cualquier momento del día para coordinar un presupuesto o consultar stock de accesorios y repuestos al instante.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Item 6 -->
+                    <div class="accordion-item bg-dark-900 border border-white/5 rounded-2xl overflow-hidden transition-all duration-300 scroll-reveal">
+                        <button class="accordion-trigger w-full px-6 py-5 flex items-center justify-between text-left hover-target">
+                            <span class="font-poppins font-semibold text-white">¿Realizan diagnósticos?</span>
+                            <i data-lucide="plus" class="w-5 h-5 text-brand transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                            <div class="px-6 pb-5 text-gray-400 text-sm leading-relaxed">
+                                Sí, podés traer tu dispositivo para realizar una revisión completa con instrumental de medición profesional y detectar fallas de placa o batería con precisión absoluta.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Elegant Contact Form Section -->
+        <section id="contacto" class="py-24 relative bg-dark-950">
+            <div class="max-w-4xl mx-auto px-6">
+                <!-- Section Header -->
+                <div class="text-center max-w-2xl mx-auto mb-16 scroll-reveal">
+                    <h2 class="font-poppins text-xs uppercase tracking-[0.2em] text-brand mb-3">Contacto</h2>
+                    <h3 class="font-poppins text-3xl md:text-4xl font-bold text-white mb-4">Hagamos tu consulta</h3>
+                    <p class="text-gray-400">Completá el siguiente formulario y un asesor técnico responderá a la brevedad.</p>
+                </div>
+
+                <!-- Form Card -->
+                <div class="bg-gradient-to-b from-dark-900 to-black border border-white/5 rounded-3xl p-8 md:p-12 shadow-2xl relative z-10 scroll-reveal">
+                    <form id="gsm-contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="form-name" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Nombre Completo</label>
+                                <input type="text" id="form-name" required class="w-full bg-dark-950 border border-white/10 rounded-xl px-5 py-3.5 text-white placeholder-gray-600 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all" placeholder="Juan Pérez">
+                            </div>
+                            <div>
+                                <label for="form-email" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Correo Electrónico</label>
+                                <input type="email" id="form-email" required class="w-full bg-dark-950 border border-white/10 rounded-xl px-5 py-3.5 text-white placeholder-gray-600 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all" placeholder="juan@ejemplo.com">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="form-phone" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Número de Teléfono</label>
+                            <input type="tel" id="form-phone" required class="w-full bg-dark-950 border border-white/10 rounded-xl px-5 py-3.5 text-white placeholder-gray-600 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all" placeholder="+54 9 376 400-0000">
+                        </div>
+
+                        <div>
+                            <label for="form-message" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Mensaje o Consulta</label>
+                            <textarea id="form-message" rows="5" required class="w-full bg-dark-950 border border-white/10 rounded-xl px-5 py-3.5 text-white placeholder-gray-600 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all resize-none" placeholder="Hola, quisiera consultar stock de un módulo de pantalla o accesorio..."></textarea>
+                        </div>
+
+                        <button type="submit" class="hover-target w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-brand text-black font-bold text-base transition-all duration-300 hover:scale-[1.02] shadow-[0_0_20px_rgba(61,220,132,0.2)]">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Enviar consulta por WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-black border-t border-white/5 pt-20 pb-10">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                
+                <!-- Col 1: Bio -->
+                <div class="text-left">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 rounded bg-brand/10 flex items-center justify-center text-brand">
+                            <svg viewBox="0 0 100 100" class="w-5 h-5 text-brand" fill="currentColor">
+                                <path d="M 30,35 A 20,20 0 0,1 70,35 Z"></path>
+                                <circle cx="43" cy="27" r="2.5" fill="black"></circle>
+                                <circle cx="57" cy="27" r="2.5" fill="black"></circle>
+                                <path d="M 30,42 h 40 v 22 a 8,8 0 0,1 -8,8 H 38 a 8,8 0 0,1 -8,-8 Z" fill="none" stroke="currentColor" stroke-width="5"></path>
+                            </svg>
+                        </div>
+                        <span class="font-poppins font-bold text-lg text-white">Grupo GSM</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Líderes de servicio técnico integral y venta de accesorios para dispositivos en Garupá, Misiones.</p>
+                </div>
+
+                <!-- Col 2: Navigation Links -->
+                <div class="text-left">
+                    <h4 class="font-poppins font-semibold text-sm uppercase tracking-wider text-white mb-6">Enlaces Rápidos</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#inicio" class="text-gray-400 hover:text-brand transition-colors">Inicio</a></li>
+                        <li><a href="#servicios" class="text-gray-400 hover:text-brand transition-colors">Servicios</a></li>
+                        <li><a href="#productos" class="text-gray-400 hover:text-brand transition-colors">Productos</a></li>
+                        <li><a href="#nosotros" class="text-gray-400 hover:text-brand transition-colors">Nosotros</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Legal & Location Info -->
+                <div class="text-left">
+                    <h4 class="font-poppins font-semibold text-sm uppercase tracking-wider text-white mb-6">Ubicación</h4>
+                    <p class="text-sm text-gray-400 mb-2">Av. Las Américas y Calle Rolón</p>
+                    <p class="text-sm text-gray-400 mb-4">Garupá, Misiones</p>
+                    <a href="https://maps.google.com/?q=Av.+Las+Américas+y+Calle+Rolón,+Garupá,+Misiones" target="_blank" class="text-brand text-xs font-semibold uppercase hover:underline">Ver mapa de Google →</a>
+                </div>
+
+                <!-- Col 4: Contact Handlers -->
+                <div class="text-left">
+                    <h4 class="font-poppins font-semibold text-sm uppercase tracking-wider text-white mb-6">Contacto Directo</h4>
+                    <p class="text-sm text-gray-400 mb-2">Tel: 376 415-1214</p>
+                    <p class="text-sm text-gray-400 mb-4">Instagram: <a href="https://www.instagram.com/gsmgarupa/" target="_blank" class="text-brand hover:underline">@gsmgarupa</a></p>
+                    <p class="text-xs text-gray-500">Lunes a Sábado de 08:00 a 12:30 y de 16:30 a 20:30</p>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright bar -->
+            <div class="max-w-7xl mx-auto px-6 border-t border-white/5 pt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-xs text-gray-500">
+                <p>&copy; 2026 Grupo GSM. Todos los derechos reservados.</p>
+                <p class="flex items-center gap-1">Diseñado con excelencia e identidad tecnológica inspirada en Android.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Scroll to Top sticky button -->
+    <button id="scroll-top-btn" class="fixed bottom-24 right-6 w-12 h-12 rounded-full bg-dark-900 border border-brand/40 text-brand flex items-center justify-center opacity-0 pointer-events-none transform translate-y-4 hover-target hover:bg-brand hover:text-black transition-all duration-300 shadow-xl z-30" aria-label="Volver Arriba">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- WhatsApp Sticky Floating Action Button with elegant Hover tooltip -->
+    <div class="fixed bottom-6 right-6 z-40 flex items-center justify-end">
+        <div id="whatsapp-tooltip" class="bg-black/95 border border-brand/30 text-white rounded-xl px-4 py-3 mr-3 text-xs opacity-0 translate-x-4 pointer-events-none transition-all duration-300 w-48 text-left shadow-2xl">
+            <span class="text-brand font-bold block mb-1">💬 ¿Necesitás ayuda?</span>
+            ¡Escribinos por WhatsApp!
+        </div>
+        <a id="whatsapp-fab" href="https://wa.me/5493764151214?text=Hola%20Grupo%20GSM,%20quisiera%20realizar%20una%20consulta%20sobre%20sus%20productos%20o%20servicios." target="_blank" rel="noopener noreferrer" class="w-14 h-14 rounded-full bg-brand text-black flex items-center justify-center shadow-[0_0_25px_rgba(61,220,132,0.5)] transition-transform duration-300 hover:scale-110 active:scale-95 animate-whatsapp-pulse z-50">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.458L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.963C16.588 2.025 14.131 1 11.517 1 6.08 1 1.657 5.37 1.654 10.8c-.001 1.708.452 3.376 1.312 4.832l-.991 3.619 3.731-.967c1.464.872 2.946 1.31 4.52 1.31zM17.47 14.397c-.322-.16-.1.9-.3.9-.322.16-1.9.322-1.9.322-.724-.321-1.248-.596-1.717-.963-.443-.347-.792-.76-.983-1.233-.092-.228.026-.35.127-.45l.385-.45c.101-.1.146-.174.218-.321.072-.147.037-.27-.018-.38-.056-.112-.505-1.217-.692-1.666-.181-.435-.363-.377-.499-.384-.13-.006-.278-.007-.426-.007-.15 0-.393.056-.598.278-.205.223-.785.767-.785 1.87 0 1.102.8 2.167.912 2.316.113.15 1.575 2.404 3.815 3.372.533.23 1.05.368 1.411.482.536.17 1.025.146 1.411.089.43-.064 1.32-.54 1.507-1.062.187-.522.187-.968.13-1.062-.056-.094-.207-.149-.53-.31z"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
